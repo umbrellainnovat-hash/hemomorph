@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caridian Corporation | R&D, Advanced Sciences & Data Science</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='none' stroke='%230F243E' stroke-width='5'/%3E%3Cpath d='M32 16 C22 28 20 34 20 40 A12 12 0 0 0 32 52 Z' fill='%230F243E'/%3E%3Ccircle cx='42' cy='26' r='4' fill='%2300875A'/%3E%3Ccircle cx='46' cy='38' r='4' fill='%2300875A'/%3E%3Ccircle cx='38' cy='46' r='4' fill='%2300875A'/%3E%3Cline x1='32' y1='32' x2='42' y2='26' stroke='%2300875A' stroke-width='2.5'/%3E%3Cline x1='32' y1='36' x2='46' y2='38' stroke='%2300875A' stroke-width='2.5'/%3E%3Cline x1='32' y1='42' x2='38' y2='46' stroke='%2300875A' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #0F243E;
+      --navy-light: #1a3a63;
+      --emerald: #00875A;
+      --emerald-hover: #006644;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.85rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-text h1 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--emerald);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--emerald); }
+    .btn-portal {
+      background: #dc2626;
+      color: #ffffff !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .btn-portal:hover { background: #b91c1c; }
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 6px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+    .lang-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    .privacy-banner {
+      background: var(--navy);
+      color: #f8fafc;
+      text-align: center;
+      padding: 0.55rem 5%;
+      font-size: 0.85rem;
+    }
+    .privacy-banner strong { color: #34d399; }
+    .hero {
+      max-width: 1100px;
+      margin: 3rem auto 2rem;
+      padding: 0 5%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero h2 {
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .hero p {
+      max-width: 780px;
+      margin: 0 auto 1.75rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .btn-secondary:hover { border-color: var(--navy); }
+    section {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 5%;
+    }
+    .section-title {
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+      border-inline-start: 4px solid var(--emerald);
+      padding-inline-start: 12px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .isic-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--navy);
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-link {
+      margin-top: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--emerald);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .step-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-bottom: 0.4rem;
+      font-family: monospace;
+    }
+    .contact-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .social-btn {
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+    .social-btn:hover { background: var(--navy); color: #fff; }
+    form { display: flex; flex-direction: column; gap: 0.9rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    button[type="submit"] {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button[type="submit"]:hover { background: var(--navy-light); }
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="privacy-banner" data-i18n="privacyBanner">
+  <strong>التزام حوكمة البيانات:</strong> جميع النماذج البحثية والعروض التوضيحية تعمل على بيانات مجهولة الهوية وفق قانون حماية البيانات الشخصية المصري (151 لسنة 2020).
+</div>
+
+<header>
+  <a href="#" class="brand">
+    <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="#0F243E" stroke-width="4.5"/>
+      <path d="M32 16 C22 28 20 34 20 40 A12 12 0 0 0 32 52 Z" fill="#0F243E"/>
+      <circle cx="42" cy="26" r="3.8" fill="#00875A"/>
+      <circle cx="46" cy="38" r="3.8" fill="#00875A"/>
+      <circle cx="38" cy="46" r="3.8" fill="#00875A"/>
+      <line x1="32" y1="32" x2="42" y2="26" stroke="#00875A" stroke-width="2.2"/>
+      <line x1="32" y1="36" x2="46" y2="38" stroke="#00875A" stroke-width="2.2"/>
+      <line x1="32" y1="42" x2="38" y2="46" stroke="#00875A" stroke-width="2.2"/>
+    </svg>
+    <div class="brand-text">
+      <h1 id="brandTitle">كاريديان كوربوريشن</h1>
+      <span id="brandSub">CARIDIAN CORPORATION · R&amp;D</span>
+    </div>
+  </a>
+
+  <nav>
+    <a href="#domains" data-i18n="navDomains">مجالات البحث</a>
+    <a href="#projects" data-i18n="navProjects">المنظومات</a>
+    <a href="#workflow" data-i18n="navWorkflow">آلية التعاون</a>
+    <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+    <a href="https://umbrellainnovat-hash.github.io/bloodlink/" target="_blank" rel="noopener" class="btn-portal" data-i18n="navPortal">
+      🩸 منصة BloodLink
+    </a>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ar')">AR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="badge" data-i18n="heroBadge">البحث والتطوير · الرياضيات المعقدة · علوم البيانات</div>
+  <h2 data-i18n="heroTitle">الجيل القادم من الحلول الهندسية والرقمية لبنوك الدم وأبحاث زراعة النخاع</h2>
+  <p data-i18n="heroDesc">
+    نجمع بين أكثر من عقدين من الخبرة الميدانية في أنظمة فصل مكونات الدم والتبريد الفائق (حتى -196°C) وبين النمذجة الرياضية المتقدمة وعلوم البيانات لبناء بنية تحتية ذكية تخدم المستشفيات ومراكز الأبحاث.
+  </p>
+  <div class="hero-actions">
+    <a href="https://umbrellainnovat-hash.github.io/bloodlink/" target="_blank" rel="noopener" class="btn-primary" data-i18n="heroBtnPortal">الدخول إلى منصة BloodLink Egypt ↗</a>
+    <a href="#contact" class="btn-secondary" data-i18n="heroBtnContact">طلب بروتوكول تعاون بحثي (MOU)</a>
+  </div>
+</div>
+
+<section id="domains">
+  <h2 class="section-title" data-i18n="domainsTitle">الأنشطة الرسمية ومجالات البحث والتطوير</h2>
+  <p class="section-sub" data-i18n="domainsSub">أنشطة مقيدة ومعتمدة وفق التصنيف القياسي الدولي للأنشطة الاقتصادية (ISIC).</p>
+  <div class="grid-3">
+    <div class="card">
+      <span class="isic-tag">ISIC 7210</span>
+      <h3 data-i18n="dom1Title">البحث والتطوير الهندسي والفيزيائي</h3>
+      <p data-i18n="dom1Desc">النمذجة الرياضية والفيزيائية لديناميكا فصل الخلايا الجذعية (CD34+)، وتصميم وتطوير النماذج الأولية للأجهزة المعملية وأنظمة التبريد الفائق لحفظ المشتقات والخلايا (-25°C و -40°C وحتى -196°C بالنيتروجين السائل).</p>
+    </div>
+    <div class="card">
+      <span class="isic-tag">ISIC 6311</span>
+      <h3 data-i18n="dom2Title">الرياضيات المعقدة وعلوم البيانات</h3>
+      <p data-i18n="dom2Desc">بناء خوارزميات التنبؤ بالطلب على مشتقات الدم، وتحليل البيانات الحيوية (Bioinformatics) لدعم أبحاث أمراض الدم المزمنة مثل الثلاسيميا وبروتوكولات النقل الآمن.</p>
+    </div>
+    <div class="card">
+      <span class="isic-tag">ISIC 6201</span>
+      <h3 data-i18n="dom3Title">تطوير البرمجيات والمنصات الرقمية</h3>
+      <p data-i18n="dom3Desc">تصميم وتشغيل المنصات السحابية وتطبيقات التنسيق اللحظي لبنوك الدم، وربط الأجهزة المعملية بأنظمة المراقبة والأتمتة الذكية.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title" data-i18n="projTitle">المنظومات والمشاريع التطبيقية</h2>
+  <p class="section-sub" data-i18n="projSub">حلول تقنية وبحثية مصممة خصيصاً لرفع كفاءة التشغيل وتقليل الهدر في المستشفيات.</p>
+  <div class="grid-3">
+    <div class="card project-card">
+      <div>
+        <span class="isic-tag">LIVE PLATFORM</span>
+        <h3>BloodLink Egypt</h3>
+        <p data-i18n="proj1Desc">منصة رقمية ذكية لإدارة وتنسيق مخزون الدم والصفائح الدموية لحظياً بين المستشفيات وبنوك الدم، مع مسارات سريعة لوحدات زراعة النخاع والأورام ومرضى الثلاسيميا.</p>
+      </div>
+      <a href="https://umbrellainnovat-hash.github.io/bloodlink/" target="_blank" rel="noopener" class="project-link" data-i18n="proj1Link">فتح المنصة الحية الآن ↗</a>
+    </div>
+    <div class="card project-card">
+      <div>
+        <span class="isic-tag">SMART LAB R&amp;D</span>
+        <h3>HemoMorph OS &amp; Telemetry</h3>
+        <p data-i18n="proj2Desc">منظومة أتمتة ومراقبة ذكية لأجهزة بنوك الدم، تشمل تتبع سلاسل التبريد الكريوجينية (حتى -196°C)، موازين التبرع الذكية، وتكامل البيانات المعملية لدعم القرار الإكلينيكي.</p>
+      </div>
+      <a href="#contact" class="project-link" data-i18n="proj2Link">طلب المواصفات الفنية ←</a>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <h2 class="section-title" data-i18n="workTitle">منهجية التعاون مع المستشفيات ومراكز الأبحاث</h2>
+  <p class="section-sub" data-i18n="workSub">إطار عمل منضبط يحفظ السيادة الإكلينيكية للمستشفى ويضمن حماية البيانات والملكية الفكرية.</p>
+  <div class="grid-3">
+    <div class="card">
+      <div class="step-num">01</div>
+      <h3 data-i18n="step1Title">التقييم وتوقيع بروتوكول التعاون</h3>
+      <p data-i18n="step1Desc">دراسة احتياجات القسم الطبي وتوقيع مذكرة تفاهم (MOU) تحدد نطاق العمل وحقوق الملكية الفكرية ومعايير أمن المعلومات.</p>
+    </div>
+    <div class="card">
+      <div class="step-num">02</div>
+      <h3 data-i18n="step2Title">المرحلة التجريبية (3 أشهر مجاناً)</h3>
+      <p data-i18n="step2Desc">تشغيل تجريبي لمنصة BloodLink أو النماذج التحليلية على بيانات مجهولة الهوية لقياس مؤشرات الأداء وتقليل زمن الاستجابة.</p>
+    </div>
+    <div class="card">
+      <div class="step-num">03</div>
+      <h3 data-i18n="step3Title">التوسع والنشر العلمي المشترك</h3>
+      <p data-i18n="step3Desc">اعتماد المنظومة للتشغيل الكامل واستخراج أوراق بحثية تطبيقية مشتركة باسم المستشفى وفريق البحث والتطوير.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title" data-i18n="contactTitle">القيادة التنفيذية والتواصل</h2>
+  <p class="section-sub" data-i18n="contactSub">للتنسيق حول المراحل التجريبية للمستشفيات أو الشراكات البحثية.</p>
+  <div class="contact-box">
+    <div>
+      <h3 style="color:var(--navy); margin-bottom:0.5rem;" data-i18n="leaderName">م. وليد عمارة</h3>
+      <p style="color:var(--emerald); font-weight:700; margin-bottom:0.8rem;" data-i18n="leaderRole">المؤسس والمدير التنفيذي – كاريديان كوربوريشن</p>
+      <p style="color:var(--muted); font-size:0.92rem; margin-bottom:1rem;" data-i18n="leaderBio">
+        خبرة تطبيقية وأكاديمية متعددة التخصصات في الهندسة الطبية الحيوية، علوم الحاسب، والكيمياء الحيوية، وصيانة ومعايرة أنظمة فصل مكونات الدم والتبريد الفائق والكريوجيني في مصر.
+      </p>
+      <p style="font-size:0.9rem;"><strong>📍</strong> <span data-i18n="location">القاهرة، جمهورية مصر العربية</span></p>
+      <p style="font-size:0.9rem;"><strong>📞</strong> <a href="tel:+20197711841" style="color:var(--navy); text-decoration:none;">+20 197 711 841</a></p>
+      <p style="font-size:0.9rem;"><strong>✉️</strong> <a href="mailto:umbrella.innovat@gmail.com" style="color:var(--navy); text-decoration:none;">umbrella.innovat@gmail.com</a></p>
+
+      <div class="social-links">
+        <a href="https://wa.me/20197711841" target="_blank" rel="noopener" class="social-btn">WhatsApp</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="social-btn">LinkedIn</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="social-btn">Instagram</a>
+        <a href="https://github.com/umbrellainnovat-hash" target="_blank" rel="noopener" class="social-btn">GitHub</a>
+      </div>
+    </div>
+
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="text" name="name" required data-i18n-placeholder="formName" placeholder="الاسم والصفة (د. / م. / مدير بنك الدم)" />
+      <input type="text" name="organization" required data-i18n-placeholder="formOrg" placeholder="اسم المستشفى أو المركز البحثي" />
+      <input type="email" name="email" required data-i18n-placeholder="formEmail" placeholder="البريد الإلكتروني الرسمي" />
+      <select name="inquiry_type">
+        <option value="bloodlink_pilot" data-i18n="opt1">طلب تجربة منصة BloodLink Egypt</option>
+        <option value="bmt_research" data-i18n="opt2">تعاون بحثي (زراعة النخاع / الثلاسيميا)</option>
+        <option value="engineering_rd" data-i18n="opt3">استشارات هندسية ومعايرة أجهزة بنوك الدم</option>
+        <option value="mou_request" data-i18n="opt4">طلب الملف التعريفي ومسودة بروتوكول التعاون</option>
+      </select>
+      <textarea name="message" rows="4" required data-i18n-placeholder="formMsg" placeholder="تفاصيل الرسالة أو الموعد المقترح للاجتماع..."></textarea>
+      <button type="submit" data-i18n="formSubmit">إرسال الطلب</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Caridian Corporation — Advanced Biomedical Engineering, Mathematics &amp; Data Science. All Rights Reserved.</p>
+</footer>
+
+<script>
+const translations = {
+  ar: {
+    dir: "rtl",
+    brandTitle: "كاريديان كوربوريشن",
+    privacyBanner: "<strong>التزام حوكمة البيانات:</strong> جميع النماذج البحثية والعروض التوضيحية تعمل على بيانات مجهولة الهوية وفق قانون حماية البيانات الشخصية المصري (151 لسنة 2020).",
+    navDomains: "مجالات البحث",
+    navProjects: "المنظومات",
+    navWorkflow: "آلية التعاون",
+    navContact: "تواصل معنا",
+    navPortal: "🩸 منصة BloodLink",
+    heroBadge: "البحث والتطوير · الرياضيات المعقدة · علوم البيانات",
+    heroTitle: "الجيل القادم من الحلول الهندسية والرقمية لبنوك الدم وأبحاث زراعة النخاع",
+    heroDesc: "نجمع بين أكثر من عقدين من الخبرة الميدانية في أنظمة فصل مكونات الدم والتبريد الفائق (حتى -196°C) وبين النمذجة الرياضية المتقدمة وعلوم البيانات لبناء بنية تحتية ذكية تخدم المستشفيات ومراكز الأبحاث.",
+    heroBtnPortal: "الدخول إلى منصة BloodLink Egypt ↗",
+    heroBtnContact: "طلب بروتوكول تعاون بحثي (MOU)",
+    domainsTitle: "الأنشطة الرسمية ومجالات البحث والتطوير",
+    domainsSub: "أنشطة مقيدة ومعتمدة وفق التصنيف القياسي الدولي للأنشطة الاقتصادية (ISIC).",
+    dom1Title: "البحث والتطوير الهندسي والفيزيائي",
+    dom1Desc: "النمذجة الرياضية والفيزيائية لديناميكا فصل الخلايا الجذعية (CD34+)، وتصميم وتطوير النماذج الأولية للأجهزة المعملية وأنظمة التبريد الفائق لحفظ المشتقات والخلايا (-25°C و -40°C وحتى -196°C بالنيتروجين السائل).",
+    dom2Title: "الرياضيات المعقدة وعلوم البيانات",
+    dom2Desc: "بناء خوارزميات التنبؤ بالطلب على مشتقات الدم، وتحليل البيانات الحيوية (Bioinformatics) لدعم أبحاث أمراض الدم المزمنة مثل الثلاسيميا وبروتوكولات النقل الآمن.",
+    dom3Title: "تطوير البرمجيات والمنصات الرقمية",
+    dom3Desc: "تصميم وتشغيل المنصات السحابية وتطبيقات التنسيق اللحظي لبنوك الدم، وربط الأجهزة المعملية بأنظمة المراقبة والأتمتة الذكية.",
+    projTitle: "المنظومات والمشاريع التطبيقية",
+    projSub: "حلول تقنية وبحثية مصممة خصيصاً لرفع كفاءة التشغيل وتقليل الهدر في المستشفيات.",
+    proj1Desc: "منصة رقمية ذكية لإدارة وتنسيق مخزون الدم والصفائح الدموية لحظياً بين المستشفيات وبنوك الدم، مع مسارات سريعة لوحدات زراعة النخاع والأورام ومرضى الثلاسيميا.",
+    proj1Link: "فتح المنصة الحية الآن ↗",
+    proj2Desc: "منظومة أتمتة ومراقبة ذكية لأجهزة بنوك الدم، تشمل تتبع سلاسل التبريد الكريوجينية (حتى -196°C)، موازين التبرع الذكية، وتكامل البيانات المعملية لدعم القرار الإكلينيكي.",
+    proj2Link: "طلب المواصفات الفنية ←",
+    workTitle: "منهجية التعاون مع المستشفيات ومراكز الأبحاث",
+    workSub: "إطار عمل منضبط يحفظ السيادة الإكلينيكية للمستشفى ويضمن حماية البيانات والملكية الفكرية.",
+    step1Title: "التقييم وتوقيع بروتوكول التعاون",
+    step1Desc: "دراسة احتياجات القسم الطبي وتوقيع مذكرة تفاهم (MOU) تحدد نطاق العمل وحقوق الملكية الفكرية ومعايير أمن المعلومات.",
+    step2Title: "المرحلة التجريبية (3 أشهر مجاناً)",
+    step2Desc: "تشغيل تجريبي لمنصة BloodLink أو النماذج التحليلية على بيانات مجهولة الهوية لقياس مؤشرات الأداء وتقليل زمن الاستجابة.",
+    step3Title: "التوسع والنشر العلمي المشترك",
+    step3Desc: "اعتماد المنظومة للتشغيل الكامل واستخراج أوراق بحثية تطبيقية مشتركة باسم المستشفى وفريق البحث والتطوير.",
+    contactTitle: "القيادة التنفيذية والتواصل",
+    contactSub: "للتنسيق حول المراحل التجريبية للمستشفيات أو الشراكات البحثية.",
+    leaderName: "م. وليد عمارة",
+    leaderRole: "المؤسس والمدير التنفيذي – كاريديان كوربوريشن",
+    leaderBio: "خبرة تطبيقية وأكاديمية متعددة التخصصات في الهندسة الطبية الحيوية، علوم الحاسب، والكيمياء الحيوية، وصيانة ومعايرة أنظمة فصل مكونات الدم والتبريد الفائق والكريوجيني في مصر.",
+    location: "القاهرة، جمهورية مصر العربية",
+    formName: "الاسم والصفة (د. / م. / مدير بنك الدم)",
+    formOrg: "اسم المستشفى أو المركز البحثي",
+    formEmail: "البريد الإلكتروني الرسمي",
+    opt1: "طلب تجربة منصة BloodLink Egypt",
+    opt2: "تعاون بحثي (زراعة النخاع / الثلاسيميا)",
+    opt3: "استشارات هندسية ومعايرة أجهزة بنوك الدم",
+    opt4: "طلب الملف التعريفي ومسودة بروتوكول التعاون",
+    formMsg: "تفاصيل الرسالة أو الموعد المقترح للاجتماع...",
+    formSubmit: "إرسال الطلب"
+  },
+  en: {
+    dir: "ltr",
+    brandTitle: "Caridian Corporation",
+    privacyBanner: "<strong>Data Governance Notice:</strong> All research models and live demos operate strictly on de-identified datasets in compliance with Egyptian Data Protection Law No. 151/2020.",
+    navDomains: "R&D Domains",
+    navProjects: "Platforms",
+    navWorkflow: "Workflow",
+    navContact: "Contact",
+    navPortal: "🩸 BloodLink Portal",
+    heroBadge: "Research & Development · Complex Mathematics · Data Science",
+    heroTitle: "Next-Generation Engineering & Digital Ecosystems for Blood Banks & BMT Research",
+    heroDesc: "Combining over two decades of field expertise in blood component apheresis and cryogenic systems (down to -196°C) with advanced mathematical modeling and data science.",
+    heroBtnPortal: "Launch BloodLink Egypt Portal ↗",
+    heroBtnContact: "Request Research MOU",
+    domainsTitle: "Core R&D Domains & Official Scope",
+    domainsSub: "Registered and aligned with International Standard Industrial Classification (ISIC) codes.",
+    dom1Title: "Biomedical & Physical R&D",
+    dom1Desc: "Mathematical and physical modeling of stem cell apheresis (CD34+), and prototyping of laboratory equipment and cryogenic storage systems (-25°C, -40°C, and liquid nitrogen -196°C).",
+    dom2Title: "Complex Mathematics & Data Science",
+    dom2Desc: "Predictive demand forecasting algorithms and bioinformatics pipelines supporting chronic hematology research (Thalassemia) and safe transfusion protocols.",
+    dom3Title: "Software & Digital Platforms",
+    dom3Desc: "Designing and operating real-time blood bank coordination platforms and smart telemetry systems for clinical laboratories.",
+    projTitle: "Applied Platforms & Systems",
+    projSub: "Engineering and digital solutions built to optimize hospital workflows and minimize wastage.",
+    proj1Desc: "Real-time digital platform for blood and platelet inventory coordination across hospitals, featuring fast-track workflows for BMT, oncology, and Thalassemia units.",
+    proj1Link: "Open Live Platform ↗",
+    proj2Desc: "Smart laboratory automation and telemetry ecosystem covering cryogenic cold-chain monitoring (down to -196°C), intelligent donation scales, and clinical decision support.",
+    proj2Link: "Request Technical Specs →",
+    workTitle: "Institutional Collaboration Workflow",
+    workSub: "A structured framework preserving hospital clinical sovereignty, data privacy, and intellectual property.",
+    step1Title: "Discovery & MOU Signing",
+    step1Desc: "Assessing departmental needs and signing a transparent Memorandum of Understanding (MOU) governing IP and data security.",
+    step2Title: "Pilot Phase (3 Months Free)",
+    step2Desc: "Zero-cost pilot deployment of BloodLink or analytical models using de-identified datasets to benchmark KPIs and response times.",
+    step3Title: "Scaling & Joint Publications",
+    step3Desc: "Full production rollout and co-authoring peer-reviewed applied research papers on behalf of the hospital and R&D team.",
+    contactTitle: "Executive Leadership & Contact",
+    contactSub: "For hospital pilot deployments or applied research partnerships.",
+    leaderName: "Eng. Walied Emarah",
+    leaderRole: "Founder & Executive Director – Caridian Corporation",
+    leaderBio: "Multidisciplinary academic and field background in Biomedical Engineering, Computer Science, and Biochemistry, specializing in apheresis systems and medical cryogenics in Egypt.",
+    location: "Cairo, Egypt",
+    formName: "Full Name & Title (Dr. / Eng. / Blood Bank Director)",
+    formOrg: "Hospital or Research Institution Name",
+    formEmail: "Official Email Address",
+    opt1: "Request BloodLink Egypt Pilot",
+    opt2: "Research Collaboration (BMT / Thalassemia)",
+    opt3: "Biomedical Engineering & Calibration Consulting",
+    opt4: "Request Company Profile & Draft MOU",
+    formMsg: "Message details or proposed meeting time...",
+    formSubmit: "Submit Inquiry"
+  },
+  fr: {
+    dir: "ltr",
+    brandTitle: "Caridian Corporation",
+    privacyBanner: "<strong>Gouvernance des Données :</strong> Tous les modèles de recherche fonctionnent sur des données anonymisées conformément à la loi égyptienne n° 151/2020.",
+    navDomains: "Domaines R&D",
+    navProjects: "Plateformes",
+    navWorkflow: "Méthodologie",
+    navContact: "Contact",
+    navPortal: "🩸 Portail BloodLink",
+    heroBadge: "Recherche & Développement · Mathématiques Complexes · Science des Données",
+    heroTitle: "Écosystèmes d'Ingénierie et Numériques pour les Banques du Sang et la Greffe de Moelle",
+    heroDesc: "Alliant plus de vingt ans d'expertise terrain dans les systèmes d'aphérèse et de cryogénie (jusqu'à -196°C) à la modélisation mathématique avancée et la science des données.",
+    heroBtnPortal: "Accéder au Portail BloodLink Egypt ↗",
+    heroBtnContact: "Demander un Protocole d'Accord (MOU)",
+    domainsTitle: "Domaines de Recherche et Développement",
+    domainsSub: "Activités enregistrées selon la classification internationale type par industrie (ISIC).",
+    dom1Title: "R&D Biomédicale et Physique",
+    dom1Desc: "Modélisation mathématique de l'aphérèse des cellules souches (CD34+) et prototypage d'équipements de laboratoire et systèmes cryogéniques (-25°C, -40°C et azote liquide -196°C).",
+    dom2Title: "Mathématiques Complexes & Data Science",
+    dom2Desc: "Algorithmes prédictifs de demande en produits sanguins et bio-informatique pour la recherche sur la thalassémie et la sécurité transfusionnelle.",
+    dom3Title: "Logiciels et Plateformes Numériques",
+    dom3Desc: "Conception et exploitation de plateformes de coordination en temps réel pour les banques du sang et télémétrie de laboratoire.",
+    projTitle: "Plateformes et Systèmes Appliqués",
+    projSub: "Solutions technologiques conçues pour optimiser les flux hospitaliers et réduire le gaspillage.",
+    proj1Desc: "Plateforme numérique intelligente de coordination des stocks de sang et de plaquettes en temps réel pour les unités de greffe de moelle, d'oncologie et de thalassémie.",
+    proj1Link: "Ouvrir la Plateforme en Direct ↗",
+    proj2Desc: "Écosystème d'automatisation et de télémétrie de laboratoire couvrant la chaîne du froid cryogénique (jusqu'à -196°C) et l'aide à la décision clinique.",
+    proj2Link: "Demander les Spécifications Techniques →",
+    workTitle: "Méthodologie de Collaboration Institutionnelle",
+    workSub: "Un cadre structuré préservant la souveraineté clinique, la confidentialité des données et la propriété intellectuelle.",
+    step1Title: "Évaluation et Signature du MOU",
+    step1Desc: "Analyse des besoins et signature d'un protocole d'accord définissant la propriété intellectuelle et la sécurité des données.",
+    step2Title: "Phase Pilote (3 Mois Gratuits)",
+    step2Desc: "Déploiement pilote sans frais de BloodLink sur des données anonymisées pour évaluer les indicateurs de performance.",
+    step3Title: "Déploiement et Publications Conjointes",
+    step3Desc: "Mise en production complète et co-publication d'articles scientifiques appliqués.",
+    contactTitle: "Direction Exécutive et Contact",
+    contactSub: "Pour les projets pilotes hospitaliers ou partenariats de recherche.",
+    leaderName: "Ing. Walied Emarah",
+    leaderRole: "Fondateur et Directeur Exécutif – Caridian Corporation",
+    leaderBio: "Expertise multidisciplinaire en génie biomédical, informatique et biochimie, spécialisée dans les systèmes d'aphérèse et la cryogénie médicale en Égypte.",
+    location: "Le Caire, Égypte",
+    formName: "Nom complet et titre",
+    formOrg: "Hôpital ou centre de recherche",
+    formEmail: "Adresse e-mail officielle",
+    opt1: "Demande de pilote BloodLink Egypt",
+    opt2: "Collaboration de recherche (Greffe / Thalassémie)",
+    opt3: "Conseil en ingénierie biomédicale",
+    opt4: "Demander le profil et le projet de MOU",
+    formMsg: "Détails du message...",
+    formSubmit: "Envoyer la demande"
+  },
+  de: {
+    dir: "ltr",
+    brandTitle: "Caridian Corporation",
+    privacyBanner: "<strong>Datenschutz-Hinweis:</strong> Alle Forschungsmodelle arbeiten mit anonymisierten Daten gemäß dem ägyptischen Datenschutzgesetz Nr. 151/2020.",
+    navDomains: "F&E-Bereiche",
+    navProjects: "Plattformen",
+    navWorkflow: "Zusammenarbeit",
+    navContact: "Kontakt",
+    navPortal: "🩸 BloodLink-Portal",
+    heroBadge: "Forschung & Entwicklung · Komplexe Mathematik · Data Science",
+    heroTitle: "Ingenieur- und Digitallösungen der nächsten Generation für Blutbanken & KMT-Forschung",
+    heroDesc: "Kombination aus über zwei Jahrzehnten Praxiserfahrung in der Blutkomponenten-Apherese und Kryotechnik (bis -196°C) mit komplexer mathematischer Modellierung und Data Science.",
+    heroBtnPortal: "BloodLink Egypt Portal öffnen ↗",
+    heroBtnContact: "Forschungs-MOU anfordern",
+    domainsTitle: "Kernbereiche Forschung & Entwicklung",
+    domainsSub: "Registriert nach der Internationalen Standardklassifikation der Wirtschaftszweige (ISIC).",
+    dom1Title: "Biomedizinische & Physikalische F&E",
+    dom1Desc: "Mathematische Modellierung der Stammzell-Apherese (CD34+) sowie Prototyping von Laborgeräten und Kryokonservierungssystemen (-25°C, -40°C und Flüssigstickstoff -196°C).",
+    dom2Title: "Komplexe Mathematik & Data Science",
+    dom2Desc: "Prädiktive Bedarfsprognose-Algorithmen und Bioinformatik zur Unterstützung der Thalassämie-Forschung und sicherer Transfusionsprotokolle.",
+    dom3Title: "Software & Digitale Plattformen",
+    dom3Desc: "Entwicklung und Betrieb von Echtzeit-Koordinationsplattformen für Blutbanken und intelligenter Labortelemetrie.",
+    projTitle: "Angewandte Plattformen & Systeme",
+    projSub: "Technologische Lösungen zur Optimierung klinischer Abläufe und Minimierung von Verwurf.",
+    proj1Desc: "Intelligente Echtzeit-Plattform zur Bestands- und Thrombozytenkoordination zwischen Krankenhäusern für KMT-, Onkologie- und Thalassämie-Stationen.",
+    proj1Link: "Live-Plattform öffnen ↗",
+    proj2Desc: "Intelligentes Laborautomatisierungs- und Telemetriesystem für kryogene Kühlkettenüberwachung (bis -196°C) und klinische Entscheidungsunterstützung.",
+    proj2Link: "Technische Daten anfordern →",
+    workTitle: "Institutioneller Zusammenarbeitsprozess",
+    workSub: "Ein strukturierter Rahmen zur Wahrung der klinischen Hoheit, des Datenschutzes und des geistigen Eigentums.",
+    step1Title: "Analyse & MOU-Unterzeichnung",
+    step1Desc: "Bedarfsanalyse und Unterzeichnung eines Memorandum of Understanding (MOU) zu Datenschutz und geistigem Eigentum.",
+    step2Title: "Pilotphase (3 Monate kostenlos)",
+    step2Desc: "Kostenlose Piloteinführung von BloodLink mit anonymisierten Datensätzen zur Messung der Leistungsindikatoren.",
+    step3Title: "Skalierung & Gemeinsame Publikationen",
+    step3Desc: "Vollständige Einführung und gemeinsame Veröffentlichung angewandter wissenschaftlicher Studien.",
+    contactTitle: "Geschäftsführung & Kontakt",
+    contactSub: "Für Krankenhaus-Pilotprojekte oder Forschungspartnerschaften.",
+    leaderName: "Dipl.-Ing. Walied Emarah",
+    leaderRole: "Gründer & Geschäftsführer – Caridian Corporation",
+    leaderBio: "Multidisziplinäre Expertise in Biomedizintechnik, Informatik und Biochemie mit Schwerpunkt auf Apheresesystemen und medizinischer Kryotechnik in Ägypten.",
+    location: "Kairo, Ägypten",
+    formName: "Vollständiger Name & Titel",
+    formOrg: "Krankenhaus oder Forschungsinstitut",
+    formEmail: "Offizielle E-Mail-Adresse",
+    opt1: "BloodLink Egypt Pilotprojekt anfragen",
+    opt2: "Forschungskooperation (KMT / Thalassämie)",
+    opt3: "Biomedizinische Technik & Kalibrierungsberatung",
+    opt4: "Unternehmensprofil & MOU-Entwurf anfordern",
+    formMsg: "Nachrichtendetails...",
+    formSubmit: "Anfrage senden"
+  }
+};
+
+function setLang(lang) {
+  const t = translations[lang];
+  if (!t) return;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.getElementById("brandTitle").textContent = t.brandTitle;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (t[key]) el.innerHTML = t[key];
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (t[key]) el.placeholder = t[key];
+  });
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.textContent.toLowerCase() === lang);
+  });
+}
+</script>
+
+</body>
+</html>

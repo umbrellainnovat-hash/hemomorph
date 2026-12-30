@@ -2,7 +2,7 @@
 
 **Caridian Corporation** is an Egyptian research, development, and advanced technology enterprise specializing in **biomedical engineering, complex mathematical modeling, bioinformatics, and intelligent digital platforms** for blood banks, bone marrow transplantation (BMT) units, and hematology centers.
 
-🌐 **Live Website:** [https://github.io](https://github.io)
+🌐 **Live Website:** https://github.io
 
 ---
 
